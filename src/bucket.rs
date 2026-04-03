@@ -12,7 +12,9 @@ use crate::actions::{
     HeadObject, PutObject, UploadPart,
 };
 #[cfg(feature = "xml")]
-use crate::actions::{CompleteMultipartUpload, CreateMultipartUpload, ListObjectsV2, ListParts};
+use crate::actions::{
+    CompleteMultipartUpload, CreateMultipartUpload, ListObjectVersions, ListObjectsV2, ListParts,
+};
 use crate::signing::util::percent_encode_path;
 
 /// An S3 bucket
@@ -226,6 +228,18 @@ impl Bucket {
         credentials: Option<&'a Credentials>,
     ) -> ListObjectsV2<'a> {
         ListObjectsV2::new(self, credentials)
+    }
+
+    /// List all object versions in the bucket.
+    ///
+    /// See [`ListObjectVersions`] for more details.
+    #[cfg(feature = "xml")]
+    #[must_use]
+    pub fn list_object_versions<'a>(
+        &'a self,
+        credentials: Option<&'a Credentials>,
+    ) -> ListObjectVersions<'a> {
+        ListObjectVersions::new(self, credentials)
     }
 
     /// Upload a file to S3, using a `PUT` request.

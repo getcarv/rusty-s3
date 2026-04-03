@@ -17,6 +17,9 @@ pub use self::head_bucket::HeadBucket;
 pub use self::head_object::HeadObject;
 #[cfg(feature = "xml")]
 #[doc(inline)]
+pub use self::list_object_versions::{ListObjectVersions, ListObjectVersionsResponse};
+#[cfg(feature = "xml")]
+#[doc(inline)]
 pub use self::list_objects_v2::{ListObjectsV2, ListObjectsV2Response};
 pub use self::multipart_upload::abort::AbortMultipartUpload;
 #[cfg(feature = "xml")]
@@ -42,6 +45,8 @@ mod get_bucket_policy;
 mod get_object;
 mod head_bucket;
 mod head_object;
+#[cfg(feature = "xml")]
+pub mod list_object_versions;
 #[cfg(feature = "xml")]
 pub mod list_objects_v2;
 mod multipart_upload;
